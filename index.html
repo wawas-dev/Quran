@@ -2,270 +2,391 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quran Recite</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran Recite</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 25px;
-    color: #222;
-    background: #fff;
-}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #222;
+            overflow: hidden;
+        }
 
-h1 {
-    text-align: center;
-    font-size: 27px;
-    font-weight: 500;
-}
+        /* Organisation générale */
+        .page {
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
 
-/* LECTEUR */
+        /* Partie fixe : titre et lecteur */
+        #lecteur-container {
+            flex-shrink: 0;
+            background: white;
+            padding: 12px 20px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
 
-.player {
-    max-width: 850px;
-    margin: 25px auto 35px;
-    text-align: center;
-}
+        h1 {
+            font-size: 23px;
+            font-weight: 500;
+            margin: 0 0 10px;
+        }
 
-#titre {
-    font-size: 18px;
-    margin-bottom: 12px;
-}
+        #titre {
+            font-size: 15px;
+            color: #555;
+            margin: 0 0 10px;
+        }
 
-video {
-    width: 100%;
-    max-height: 430px;
-    background: #000;
-    border-radius: 5px;
-}
+        video {
+            display: block;
+            width: 100%;
+            max-width: 850px;
+            max-height: 35vh;
+            margin: auto;
+            background: #000;
+            border-radius: 5px;
+        }
 
-/* RECHERCHE */
+        /* Partie défilante : tableau */
+        #table-container {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: auto;
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 10px 15px;
+            scrollbar-width: thin;
+        }
 
-input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    margin-bottom: 15px;
-    font-size: 14px;
-}
+        #recherche {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+        }
 
-input:focus {
-    outline: none;
-    border-color: #777;
-}
+        #recherche:focus {
+            border-color: #999;
+        }
 
-/* TABLEAU */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
 
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-}
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #f3f3f3;
+        }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
+        th, td {
+            padding: 11px 9px;
+            text-align: left;
+            border-bottom: 1px solid #e5e5e5;
+        }
 
-th, td {
-    border-bottom: 1px solid #e5e5e5;
-    padding: 12px 15px;
-    text-align: left;
-}
+        th {
+            font-weight: 600;
+        }
 
-th {
-    background: #f5f5f5;
-    font-weight: 600;
-}
+        tbody tr {
+            transition: background 0.2s ease;
+        }
 
-tbody tr:hover {
-    background: #f8f8f8;
-}
+        tbody tr:hover {
+            background: #f7f7f7;
+        }
 
-/* BOUTON LIRE */
+        tbody tr.active {
+            background: #eeeeee;
+        }
 
-button {
-    background: #f2f2f2;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 7px 13px;
-    cursor: pointer;
-    color: #222;
-    transition: background 0.2s ease,
-                border-color 0.2s ease,
-                transform 0.2s ease;
-}
+        /* Bouton Lire */
+        .btn-lire {
+            background: #f4f4f4;
+            color: #222;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 7px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
 
-button:hover {
-    background: #e5e5e5;
-    border-color: #aaa;
-    transform: translateY(-2px);
-}
+        .btn-lire:hover {
+            background: #e5e5e5;
+            border-color: #aaa;
+            transform: translateY(-1px);
+        }
 
-button:active {
-    transform: translateY(0);
-}
+        .btn-lire:active {
+            transform: scale(0.97);
+        }
 
-#message {
-    font-size: 13px;
-    color: #777;
-}
+        #message {
+            text-align: center;
+            color: #777;
+            padding: 15px;
+            font-size: 14px;
+        }
 
-@media (max-width: 600px) {
-    body {
-        padding: 12px;
-    }
+        @media (max-width: 600px) {
+            #lecteur-container {
+                padding: 10px;
+            }
 
-    th, td {
-        padding: 10px 8px;
-    }
-}
-</style>
+            h1 {
+                font-size: 20px;
+            }
+
+            video {
+                max-height: 30vh;
+            }
+
+            #table-container {
+                padding: 8px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>Quran Recite</h1>
+<div class="page">
 
-<div class="player">
-    <p id="titre">Sélectionne une sourate</p>
-    <video id="lecteur" controls></video>
-</div>
+    <!-- LECTEUR FIXE -->
+    <div id="lecteur-container">
 
-<input
-    type="text"
-    id="recherche"
-    placeholder="Rechercher une sourate..."
->
+        <h1>Quran Recite</h1>
 
-<p id="message">Chargement...</p>
+        <p id="titre">Sélectionne une sourate pour commencer</p>
 
-<div class="table-container">
-<table>
-<thead>
-<tr>
-    <th>N°</th>
-    <th>Sourate</th>
-    <th>Lecture</th>
-</tr>
-</thead>
-<tbody id="liste"></tbody>
-</table>
+        <video id="video" controls playsinline>
+            Ton navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+
+    </div>
+
+    <!-- TABLEAU DÉFILANT -->
+    <div id="table-container">
+
+        <input
+            type="text"
+            id="recherche"
+            placeholder="Rechercher une sourate..."
+        >
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Sourate</th>
+                    <th>Lecture</th>
+                </tr>
+            </thead>
+
+            <tbody id="liste"></tbody>
+
+        </table>
+
+        <p id="message">Chargement des sourates...</p>
+
+    </div>
+
 </div>
 
 <script>
+    const URL_M3U =
+        "https://raw.githubusercontent.com/wawas-dev/Quran/refs/heads/main/Quran.m3u";
 
-const URL_M3U =
-"https://raw.githubusercontent.com/wawas-dev/Quran/refs/heads/main/Quran.m3u";
-
-let sourates = [];
-
-async function charger() {
-
-    const message = document.getElementById("message");
-
-    try {
-
-        const reponse = await fetch(URL_M3U);
-
-        if (!reponse.ok) {
-            throw new Error("Impossible de charger le fichier M3U");
-        }
-
-        const texte = await reponse.text();
-        const lignes = texte.replace(/^\uFEFF/, "").split(/\r?\n/);
-
-        let nom = "";
-
-        lignes.forEach(ligne => {
-
-            ligne = ligne.trim();
-
-            if (ligne.startsWith("#EXTINF")) {
-                nom = ligne.substring(ligne.lastIndexOf(",") + 1).trim();
-            }
-
-            else if (/^https?:\/\//i.test(ligne)) {
-
-                sourates.push({
-                    nom: nom,
-                    url: ligne
-                });
-
-                nom = "";
-            }
-
-        });
-
-        message.textContent = sourates.length + " sourates chargées.";
-
-        afficher();
-
-    } catch (erreur) {
-
-        message.textContent = "Erreur : " + erreur.message;
-
-    }
-}
-
-function afficher() {
-
+    const video = document.getElementById("video");
+    const titre = document.getElementById("titre");
     const liste = document.getElementById("liste");
-    const recherche = document.getElementById("recherche").value.toLowerCase();
+    const recherche = document.getElementById("recherche");
+    const message = document.getElementById("message");
+    const tableContainer = document.getElementById("table-container");
 
-    liste.innerHTML = "";
+    let sourates = [];
+    let sourateActuelle = -1;
 
-    sourates.forEach((s, index) => {
+    // Récupération du fichier M3U
+    async function chargerSourates() {
+        try {
+            const reponse = await fetch(URL_M3U);
 
-        if (!s.nom.toLowerCase().includes(recherche)) return;
+            if (!reponse.ok) {
+                throw new Error("Impossible de charger le fichier M3U.");
+            }
 
-        const tr = document.createElement("tr");
+            const contenu = (await reponse.text()).replace(/^\uFEFF/, "");
 
-        const numero = document.createElement("td");
-        numero.textContent = String(index + 1).padStart(3, "0");
+            const lignes = contenu.split(/\r?\n/);
 
-        const nom = document.createElement("td");
-        nom.textContent = s.nom;
+            let nomEnAttente = null;
 
-        const action = document.createElement("td");
-        const bouton = document.createElement("button");
+            sourates = [];
 
-        bouton.textContent = "▶ Lire";
+            lignes.forEach(ligne => {
+                ligne = ligne.trim();
 
-        bouton.addEventListener("click", () => {
+                if (ligne.startsWith("#EXTINF")) {
+                    const virgule = ligne.lastIndexOf(",");
 
-            const lecteur = document.getElementById("lecteur");
+                    if (virgule !== -1) {
+                        nomEnAttente = ligne.substring(virgule + 1).trim();
+                    }
+                }
 
-            lecteur.src = s.url;
-            document.getElementById("titre").textContent = s.nom;
+                else if (
+                    nomEnAttente &&
+                    ligne.startsWith("http")
+                ) {
+                    sourates.push({
+                        nom: nomEnAttente,
+                        url: ligne
+                    });
 
-            lecteur.play().catch(() => {
-                document.getElementById("titre").textContent =
-                    s.nom + " — Lecture impossible";
+                    nomEnAttente = null;
+                }
             });
 
+            if (sourates.length === 0) {
+                throw new Error("Aucune sourate trouvée dans le M3U.");
+            }
+
+            afficherSourates(sourates);
+
+            message.textContent =
+                sourates.length + " sourates chargées";
+
+        } catch (erreur) {
+            message.textContent =
+                "Erreur : " + erreur.message;
+        }
+    }
+
+    // Affichage du tableau
+    function afficherSourates(tableau) {
+        liste.innerHTML = "";
+
+        tableau.forEach(sourate => {
+            const index = sourates.indexOf(sourate);
+
+            const ligne = document.createElement("tr");
+
+            if (index === sourateActuelle) {
+                ligne.classList.add("active");
+            }
+
+            const numero = document.createElement("td");
+            numero.textContent = String(index + 1).padStart(3, "0");
+
+            const nom = document.createElement("td");
+            nom.textContent = sourate.nom;
+
+            const lecture = document.createElement("td");
+
+            const bouton = document.createElement("button");
+            bouton.textContent = "Lire";
+            bouton.className = "btn-lire";
+
+            bouton.addEventListener("click", () => {
+                lireSourate(index);
+            });
+
+            lecture.appendChild(bouton);
+
+            ligne.appendChild(numero);
+            ligne.appendChild(nom);
+            ligne.appendChild(lecture);
+
+            liste.appendChild(ligne);
+        });
+    }
+
+    // Lecture d'une sourate
+    function lireSourate(index) {
+        if (index < 0 || index >= sourates.length) {
+            return;
+        }
+
+        sourateActuelle = index;
+
+        const sourate = sourates[index];
+
+        titre.textContent = sourate.nom;
+
+        video.src = sourate.url;
+        video.load();
+
+        video.play().catch(() => {
+            titre.textContent =
+                sourate.nom + " — Lecture impossible";
         });
 
-        action.appendChild(bouton);
+        afficherSourates(
+            sourates.filter(s =>
+                s.nom.toLowerCase().includes(
+                    recherche.value.toLowerCase()
+                )
+            )
+        );
 
-        tr.append(numero, nom, action);
-        liste.appendChild(tr);
+        // Faire défiler uniquement le tableau
+        const ligneActive = liste.querySelector("tr.active");
 
+        if (ligneActive) {
+            ligneActive.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+    }
+
+    // Passage automatique à la sourate suivante
+    video.addEventListener("ended", () => {
+        if (sourateActuelle < sourates.length - 1) {
+            lireSourate(sourateActuelle + 1);
+        } else {
+            titre.textContent = "Fin de la récitation";
+        }
     });
 
-}
+    // Recherche
+    recherche.addEventListener("input", () => {
+        const texte = recherche.value.toLowerCase();
 
-document.getElementById("recherche")
-.addEventListener("input", afficher);
+        const resultats = sourates.filter(sourate =>
+            sourate.nom.toLowerCase().includes(texte)
+        );
 
-charger();
+        afficherSourates(resultats);
 
+        message.textContent = resultats.length +
+            " sourate(s) trouvée(s)";
+    });
+
+    // Démarrage
+    chargerSourates();
 </script>
 
 </body>
