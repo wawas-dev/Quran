@@ -7,29 +7,65 @@
 <title>Quran Recite</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    margin: 30px;
+    margin: 0;
+    padding: 25px;
     color: #222;
+    background: #fff;
 }
 
 h1 {
     text-align: center;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+/* LECTEUR */
+
+.player {
+    max-width: 850px;
+    margin: 25px auto 35px;
+    text-align: center;
+}
+
+#titre {
+    font-size: 18px;
+    margin-bottom: 12px;
 }
 
 video {
     width: 100%;
-    max-width: 700px;
-    display: block;
-    margin: 20px auto;
-    background: black;
+    max-height: 430px;
+    background: #000;
+    border-radius: 5px;
 }
+
+/* RECHERCHE */
 
 input {
     width: 100%;
-    padding: 10px;
-    margin: 15px 0;
-    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #777;
+}
+
+/* TABLEAU */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
 }
 
 table {
@@ -38,22 +74,57 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 12px 15px;
     text-align: left;
 }
 
 th {
-    background: #f2f2f2;
+    background: #f5f5f5;
+    font-weight: 600;
 }
 
-tr:hover {
-    background: #f5f5f5;
+tbody tr:hover {
+    background: #f8f8f8;
 }
+
+/* BOUTON LIRE */
 
 button {
-    padding: 6px 12px;
+    background: #f2f2f2;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 7px 13px;
     cursor: pointer;
+    color: #222;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+button:hover {
+    background: #e5e5e5;
+    border-color: #aaa;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#message {
+    font-size: 13px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+    }
 }
 </style>
 </head>
@@ -62,13 +133,20 @@ button {
 
 <h1>Quran Recite</h1>
 
-<video id="lecteur" controls></video>
+<div class="player">
+    <p id="titre">Sélectionne une sourate</p>
+    <video id="lecteur" controls></video>
+</div>
 
-<input type="text" id="recherche"
-placeholder="Rechercher une sourate...">
+<input
+    type="text"
+    id="recherche"
+    placeholder="Rechercher une sourate..."
+>
 
-<p id="message">Chargement des sourates...</p>
+<p id="message">Chargement...</p>
 
+<div class="table-container">
 <table>
 <thead>
 <tr>
@@ -79,10 +157,12 @@ placeholder="Rechercher une sourate...">
 </thead>
 <tbody id="liste"></tbody>
 </table>
+</div>
 
 <script>
 
-const URL_M3U = "https://raw.githubusercontent.com/wawas-dev/Quran/refs/heads/main/Quran.m3u";
+const URL_M3U =
+"https://raw.githubusercontent.com/wawas-dev/Quran/refs/heads/main/Quran.m3u";
 
 let sourates = [];
 
@@ -95,7 +175,7 @@ async function charger() {
         const reponse = await fetch(URL_M3U);
 
         if (!reponse.ok) {
-            throw new Error("Impossible de charger le M3U");
+            throw new Error("Impossible de charger le fichier M3U");
         }
 
         const texte = await reponse.text();
@@ -108,9 +188,7 @@ async function charger() {
             ligne = ligne.trim();
 
             if (ligne.startsWith("#EXTINF")) {
-
                 nom = ligne.substring(ligne.lastIndexOf(",") + 1).trim();
-
             }
 
             else if (/^https?:\/\//i.test(ligne)) {
@@ -121,7 +199,6 @@ async function charger() {
                 });
 
                 nom = "";
-
             }
 
         });
@@ -135,7 +212,6 @@ async function charger() {
         message.textContent = "Erreur : " + erreur.message;
 
     }
-
 }
 
 function afficher() {
@@ -152,7 +228,7 @@ function afficher() {
         const tr = document.createElement("tr");
 
         const numero = document.createElement("td");
-        numero.textContent = index + 1;
+        numero.textContent = String(index + 1).padStart(3, "0");
 
         const nom = document.createElement("td");
         nom.textContent = s.nom;
@@ -162,14 +238,19 @@ function afficher() {
 
         bouton.textContent = "▶ Lire";
 
-        bouton.onclick = () => {
+        bouton.addEventListener("click", () => {
 
             const lecteur = document.getElementById("lecteur");
 
             lecteur.src = s.url;
-            lecteur.play();
+            document.getElementById("titre").textContent = s.nom;
 
-        };
+            lecteur.play().catch(() => {
+                document.getElementById("titre").textContent =
+                    s.nom + " — Lecture impossible";
+            });
+
+        });
 
         action.appendChild(bouton);
 
