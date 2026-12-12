@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wawa's Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #333;
+      background: #fafafa;
+      font-family: "Nunito", Arial, sans-serif;
+    }
+
+    .header {
+      width: 100%;
+      min-height: 250px;
+      background: #337fc9;
+      color: white;
+      border-top: 3px solid #2868a8;
+    }
+
+    .header-inner {
+      max-width: 880px;
+      min-height: 247px;
+      margin: 0 auto;
+      padding: 34px 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    h1 {
+      max-width: 600px;
+      margin: 0;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.08;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      font-family: "Comfortaa", "Trebuchet MS", sans-serif;
+    }
+
+    .subtitle {
+      margin: 20px 0 0;
+      color: #c5e3f7;
+      font-size: 19px;
+      font-family: "Comfortaa", "Trebuchet MS", sans-serif;
+    }
+
+    .github {
+      margin-top: 18px;
+      color: #e5f2fc;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .github strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 400;
+      font-family: "Comfortaa", "Trebuchet MS", sans-serif;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 34px 20px 70px;
+    }
+
+    .project {
+      margin: 12px 0 22px;
+    }
+
+    .project h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: "Comfortaa", "Trebuchet MS", sans-serif;
+    }
+
+    .project h2::before {
+      content: "// ";
+      color: #8bc9e9;
+      font-weight: bold;
+    }
+
+    .project a {
+      display: inline-block;
+      margin-left: 26px;
+      color: #337fc9;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .project a:hover {
+      color: #185b99;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        min-height: 210px;
+        padding-top: 28px;
+      }
+      .github { display: none; }
+      main { padding-top: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>Wawa's Projects</h1>
+      </div>
+      <div class="github">
+        Follow my projects
+        <strong>GitHub</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="project">
+      <h2>Coran</h2>
+      <a href="Quran/">https://wawas-dev.github.io/Quran/</a>
+    </section>
+
+    <section class="project">
+      <h2>Chansons maman</h2>
+      <a href="Song-mom/">https://wawas-dev.github.io/Song-mom/</a>
+    </section>
+
+    <section class="project">
+      <h2>Zawiya</h2>
+      <a href="Zawiya/">https://wawas-dev.github.io/Zawiya/</a>
+    </section>
+  </main>
+
+</body>
+</html>
