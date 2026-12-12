@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Index of /Hizb/</title>
+
+<style>
+    body {
+        margin: 8px;
+        background: white;
+        color: black;
+        font-family: "Times New Roman", serif;
+    }
+
+    h1 {
+        font-size: 2em;
+        font-weight: bold;
+        margin: 0.67em 0;
+    }
+
+    table {
+        border-collapse: separate;
+        border-spacing: 2px;
+        font-family: monospace;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    th {
+        text-align: center;
+        padding: 2px 8px;
+    }
+
+    td {
+        padding: 2px 8px;
+        white-space: nowrap;
+    }
+
+    a {
+        color: #0000ee;
+        text-decoration: underline;
+    }
+
+    a:visited {
+        color: #551a8b;
+    }
+
+    a:hover {
+        color: red;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #888;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Index of /Hizb/</h1>
+
+<table>
+<thead>
+<tr>
+    <th valign="top">
+        <img src="https://www.apache.org/icons/blank.gif" alt="[ICO]">
+    </th>
+    <th><a href="?C=N;O=D">Name</a></th>
+    <th><a href="?C=M;O=A">Last modified</a></th>
+    <th><a href="?C=S;O=A">Size</a></th>
+    <th>Description</th>
+</tr>
+</thead>
+
+<tbody id="liste">
+<tr>
+    <td valign="top">
+        <img src="https://www.apache.org/icons/back.gif" alt="[PARENTDIR]">
+    </td>
+    <td><a href="../index.html">Parent Directory</a></td>
+    <td>-</td>
+    <td>-</td>
+    <td></td>
+</tr>
+</tbody>
+</table>
+
+<hr>
+
+<script>
+const liste = document.getElementById("liste");
+
+for (let i = 1; i <= 60; i++) {
+    const numero = String(i).padStart(2, "0");
+
+    const lien = `https://dn721013.ca.archive.org/0/items/al-afasi-01-hizb/h${numero}.mp3`;
+
+    const ligne = document.createElement("tr");
+
+    ligne.innerHTML = `
+        <td valign="top">
+            <img src="https://www.apache.org/icons/sound2.gif" alt="[SOUND]">
+        </td>
+        <td>
+            <a href="${lien}">Hizb ${numero}.mp3</a>
+        </td>
+        <td>-</td>
+        <td>-</td>
+        <td>Récitation Al-Afasy</td>
+    `;
+
+    liste.appendChild(ligne);
+}
+</script>
+
+</body>
+</html>
