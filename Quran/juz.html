@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Index of /Juz/</title>
+
+<style>
+    body {
+        margin: 8px;
+        background: white;
+        color: black;
+        font-family: "Times New Roman", serif;
+    }
+
+    h1 {
+        font-size: 2em;
+        font-weight: bold;
+        margin: 0.67em 0;
+    }
+
+    table {
+        border-collapse: separate;
+        border-spacing: 2px;
+        font-family: monospace;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    th {
+        text-align: center;
+        padding: 2px 8px;
+    }
+
+    td {
+        padding: 2px 8px;
+        white-space: nowrap;
+    }
+
+    a {
+        color: #0000ee;
+        text-decoration: underline;
+    }
+
+    a:visited {
+        color: #551a8b;
+    }
+
+    a:hover {
+        color: red;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #888;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Index of /Juz/</h1>
+
+<table>
+<thead>
+<tr>
+    <th><img src="https://www.apache.org/icons/blank.gif" alt="[ICO]"></th>
+    <th>Name</th>
+    <th>Last modified</th>
+    <th>Size</th>
+    <th>Description</th>
+</tr>
+</thead>
+
+<tbody id="liste">
+
+<tr>
+    <td><img src="https://www.apache.org/icons/back.gif" alt="[PARENTDIR]"></td>
+    <td><a href="../index.html">Parent Directory</a></td>
+    <td>-</td>
+    <td>-</td>
+    <td></td>
+</tr>
+
+</tbody>
+</table>
+
+<hr>
+
+<script>
+const liste = document.getElementById("liste");
+
+for (let i = 1; i <= 30; i++) {
+
+    const nom = `complete Quran  (${i}) Shaikh Mishary Alafasy.mp3`;
+
+    const lien = "https://www.masjidalfurqaan.co.za/recite/juz/" 
+        + encodeURIComponent(nom);
+
+    const ligne = document.createElement("tr");
+
+    ligne.innerHTML = `
+        <td>
+            <img src="https://www.apache.org/icons/sound2.gif" alt="[SOUND]">
+        </td>
+        <td>
+            <a href="${lien}">Juz ${String(i).padStart(2, "0")}.mp3</a>
+        </td>
+        <td>-</td>
+        <td>-</td>
+        <td>Mishary Alafasy</td>
+    `;
+
+    liste.appendChild(ligne);
+}
+</script>
+
+</body>
+</html>
